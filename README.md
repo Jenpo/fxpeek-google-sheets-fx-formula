@@ -39,6 +39,25 @@ For a single invoice-date lookup, keep these columns:
 - Historical currency analysis
 - Finance and accounting audit notes
 
+## Practical Use Cases
+
+### 1. Invoice tracker: convert a foreign-currency invoice by document date
+You keep an invoice tracker in Google Sheets. For each foreign invoice, add a column that records the **reference rate for the invoice date**, then a formula that converts the amount. The `IMPORTDATA` pattern above pulls a dated range in one go; for a single invoice, paste the rate from the exchange-rate-by-date page and keep the source URL in the row.
+
+### 2. Month-end report: one formula per reporting period
+Instead of looking up dozens of dates by hand, use the CSV range import for the whole month (`start` / `end` date range), then `VLOOKUP` or `FILTER` the rate for each row's date. This gives a consistent, repeatable month-end pack you can re-run next period.
+
+### 3. Ecommerce order export: add a rate column to a platform export
+Export your marketplace orders (which often contain multiple currencies), add a helper column that maps each **order date → reference rate**, and convert totals to your reporting currency with source links for each order.
+
+### 4. Travel / expense reimbursement review
+For each dated expense in a foreign currency, look up the rate for the **expense date** and compute the reimbursement in your base currency. Keeping the FXpeek source URL beside each row makes the expense review audit-ready.
+
+### 5. Historical currency analysis
+Pull a long date range with the CSV import to analyze how a pair moved over time for budgeting or variance review — using dated reference data, not a live quote.
+
+> **Tip:** keep the `date → rate → source URL` triple together in every row. A spreadsheet that documents where each rate came from survives an audit; one that only stores the number does not.
+
 ## Localized entry points
 
 - Chinese API docs: https://fxpeek.com/zh/api?utm_source=github&utm_medium=repo&utm_campaign=fxpeek_google_sheets_fx&utm_content=zh_api
